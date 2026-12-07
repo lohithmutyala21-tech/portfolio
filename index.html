@@ -16,7 +16,7 @@
 
     :root {
       --bg-color: #05060f;
-      --card-bg: rgba(10, 14, 28, 0.92);
+      --card-bg: rgba(8, 12, 26, 0.88);
       --card-border: rgba(255, 255, 255, 0.08);
       --card-hover-border: rgba(99, 130, 246, 0.45);
       --card-hover-bg: rgba(14, 20, 40, 0.96);
@@ -44,7 +44,7 @@
     }
     ::-webkit-scrollbar-thumb {
       background: rgba(59, 130, 246, 0.35);
-      border-radius: 4px;
+      border-radius: 6px;
     }
     ::-webkit-scrollbar-thumb:hover {
       background: rgba(59, 130, 246, 0.65);
@@ -57,12 +57,10 @@
       overflow-x: hidden;
     }
 
-    /* Hero Stage: Photo appears ONLY inside the hero section */
     .hero-stage {
       position: relative;
       width: 100%;
-      overflow: hidden;
-      background-color: #05060f;
+      background-color: transparent;
     }
 
     .hero-inner {
@@ -74,29 +72,53 @@
     }
 
     #canvas-container {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: auto;
+      bottom: 0;
+      width: 100vw;
+      height: 100vh;
+      margin: 0;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
+    }
+
+    #animation-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    #hero-text-shade {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: min(38vw, 480px);
+      background: linear-gradient(90deg, rgba(3, 7, 18, 0.15) 0%, rgba(3, 7, 18, 0.08) 58%, transparent 100%);
+    }
+
+    #below-hero-shade {
+      position: absolute;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to bottom, rgba(5, 6, 15, 0) 0%, rgba(5, 6, 15, 0.62) 18%, rgba(5, 6, 15, 0.62) 100%);
     }
 
     canvas {
       display: block;
       width: 100%;
       height: 100%;
+      margin: 0;
     }
 
-    /* Below-hero sections: Solid deep-navy with subtle blue gradient glow */
     .below-hero-wrap {
       position: relative;
       z-index: 10;
-      background-color: #05060f;
-      background-image:
-        radial-gradient(ellipse 80% 35% at 50% 0%, rgba(37, 99, 235, 0.09) 0%, transparent 70%),
-        radial-gradient(ellipse 60% 30% at 85% 55%, rgba(59, 130, 246, 0.05) 0%, transparent 70%);
+      background: transparent;
     }
 
     /* Content Layout */
@@ -115,7 +137,7 @@
       z-index: 50;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       padding: 12px 24px;
       margin: 0 auto 36px;
       background: rgba(10, 14, 28, 0.92);
@@ -225,7 +247,7 @@
       position: relative;
       z-index: 2;
       max-width: 580px;
-      background: linear-gradient(90deg, rgba(3, 7, 18, 0.35) 0%, rgba(3, 7, 18, 0.20) 45%, transparent 90%);
+      background: transparent;
       padding: 24px 32px 24px 12px;
       border-radius: 24px;
     }
@@ -541,9 +563,40 @@
       transition: all 0.3s ease;
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
     }
+    .achievement-card.has-achievement-image {
+      background-size: cover;
+      background-position: center;
+      min-height: 220px;
+    }
+    .achievement-card-image {
+      display: block;
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 38%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 0 20px 20px 0;
+      pointer-events: none;
+    }
+    .achievement-card.has-portrait-image::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: inherit;
+      background: linear-gradient(90deg, rgba(8, 12, 26, 0.98) 0%, rgba(8, 12, 26, 0.98) 56%, rgba(8, 12, 26, 0.88) 65%, rgba(8, 12, 26, 0) 100%);
+      pointer-events: none;
+    }
+    .achievement-card-link {
+      color: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
     .achievement-card:hover {
       border-color: var(--card-hover-border);
-      background: var(--card-hover-bg);
+      background-color: var(--card-hover-bg);
       transform: translateY(-3px);
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5), 0 0 30px rgba(59, 130, 246, 0.14);
     }
@@ -551,6 +604,12 @@
       display: flex;
       align-items: flex-start;
       gap: 14px;
+    }
+    .achievement-card.has-portrait-image .achievement-card-top,
+    .achievement-card.has-portrait-image .achievement-card-footer {
+      position: relative;
+      z-index: 2;
+      max-width: 62%;
     }
     .achievement-card-title {
       font-size: 17px;
@@ -571,6 +630,13 @@
       gap: 12px;
       padding-top: 12px;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .achievement-pdf-label {
+      color: #60a5fa;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-left: auto;
+      white-space: nowrap;
     }
     .achievement-tag-pill {
       display: inline-flex;
@@ -633,18 +699,32 @@
       letter-spacing: -0.02em;
       user-select: none;
     }
+    .hack-fallback-badge {
+      width: 64px;
+      height: 64px;
+      font-size: 24px;
+    }
     .hack-logo-wrap {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      background: #ffffff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       flex-shrink: 0;
-      padding: 7px;
+      padding: 8px;
+    }
+    .hack-logo-slot {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+    .hack-logo-wrap.is-portrait-logo {
+      width: auto;
+      max-width: 60%;
+      height: 80px;
     }
     .hack-logo-img {
       width: 100%;
@@ -652,6 +732,11 @@
       object-fit: contain;
       border-radius: 4px;
       display: block;
+    }
+    .hack-logo-img.is-portrait-logo {
+      width: auto;
+      max-width: 100%;
+      height: 100%;
     }
 
     /* Flagship Hackathon Cards Grid (3 cards) & Compact Cards */
@@ -680,12 +765,14 @@
     }
     .hack-card-header {
       display: flex;
-      align-items: flex-start;
-      gap: 14px;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
     }
     .hack-card-title-wrap {
       min-width: 0;
-      flex: 1;
+      width: 100%;
     }
     .hack-card-name {
       font-size: 16px;
@@ -701,10 +788,16 @@
       line-height: 1.4;
     }
     .hack-project-block {
-      background: rgba(15, 23, 42, 0.55);
+      background: var(--card-bg);
       border: 1px solid rgba(255, 255, 255, 0.06);
       border-radius: 12px;
       padding: 12px 14px;
+      margin-top: 14px;
+    }
+    .hack-tier-row {
+      display: flex;
+      justify-content: center;
+      margin-top: 12px;
     }
     .hack-project-label {
       font-size: 12.5px;
@@ -1157,6 +1250,7 @@
     /* SIMPLIFIED CARD STYLING WITH IN-PLACE EXPAND */
     .project-card {
       background: var(--card-bg);
+      background-color: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 20px;
       padding: 22px;
@@ -1169,6 +1263,39 @@
       cursor: pointer;
       outline: none;
     }
+    .project-card.has-project-image {
+      background-size: cover;
+      background-position: center;
+    }
+    .project-card-image {
+      display: block;
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 38%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 0 20px 20px 0;
+      pointer-events: none;
+    }
+    .project-card.is-portrait-image::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: inherit;
+      background: linear-gradient(90deg, rgba(8, 12, 26, 0.98) 0%, rgba(8, 12, 26, 0.98) 56%, rgba(8, 12, 26, 0.88) 65%, rgba(8, 12, 26, 0) 100%);
+      pointer-events: none;
+    }
+    .project-card.is-portrait-image > div {
+      position: relative;
+      z-index: 2;
+      max-width: 62%;
+    }
+    .project-card.is-portrait-image .project-expand-actions-inner {
+      flex-wrap: wrap;
+    }
 
     .project-card:focus-visible {
       border-color: var(--primary-blue);
@@ -1177,14 +1304,14 @@
 
     .project-card:hover {
       border-color: var(--card-hover-border);
-      background: var(--card-hover-bg);
+      background-color: var(--card-hover-bg);
       transform: translateY(-4px);
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5), 0 0 30px rgba(59, 130, 246, 0.18);
     }
 
     .project-card.expanded {
       border-color: rgba(96, 165, 250, 0.55);
-      background: rgba(18, 25, 44, 0.92);
+      background-color: var(--card-bg);
       box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55), 0 0 34px rgba(59, 130, 246, 0.24);
       transform: translateY(-2px);
     }
@@ -1364,7 +1491,6 @@
       position: absolute;
       inset: 0;
       background: radial-gradient(ellipse at 50% 90%, rgba(59, 130, 246, 0.35) 0%, rgba(37, 99, 235, 0.18) 40%, rgba(14, 165, 233, 0.05) 70%, transparent 85%);
-      filter: blur(35px);
     }
 
     .earth-horizon-curve {
@@ -1581,7 +1707,7 @@
     }
 
     .project-modal-card {
-      background: rgba(13, 18, 32, 0.96);
+      background: var(--card-bg);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 24px;
       max-width: 660px;
@@ -1890,12 +2016,20 @@
       flex-shrink: 0;
       padding: 6px;
     }
+    .cert-logo-wrap [hidden] {
+      display: none !important;
+    }
     .cert-logo-img {
       width: 100%;
       height: 100%;
       object-fit: contain;
       border-radius: 4px;
       display: block;
+    }
+    .cert-logo-wrap .cert-letter-badge {
+      width: 100%;
+      height: 100%;
+      font-size: 15px;
     }
     .cert-letter-badge {
       width: 38px;
@@ -1950,6 +2084,17 @@
     .cert-cred-link:hover {
       color: #93c5fd;
       text-decoration: underline;
+    }
+    .cert-overlay-credential {
+      padding: 7px 10px;
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      border-radius: 8px;
+      background: rgba(59, 130, 246, 0.12);
+      white-space: nowrap;
+    }
+    .cert-overlay-credential:hover {
+      background: rgba(59, 130, 246, 0.22);
+      text-decoration: none;
     }
     .cert-cred-link svg {
       width: 12px;
@@ -2044,6 +2189,7 @@
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
+      font-family: inherit;
       transition: all 0.25s ease;
       font-family: inherit;
     }
@@ -2120,7 +2266,6 @@
       width: 380px;
       height: 300px;
       background: radial-gradient(circle at 60% 60%, rgba(59, 130, 246, 0.35) 0%, rgba(37, 99, 235, 0.15) 50%, transparent 80%);
-      filter: blur(30px);
       pointer-events: none;
     }
 
@@ -2331,12 +2476,15 @@
 </head>
 <body>
 
-  <!-- Hero Stage: Photo appears ONLY inside the hero section -->
-  <div class="hero-stage">
-    <div id="canvas-container">
-      <canvas id="animation-canvas"></canvas>
-    </div>
+  <div id="canvas-container">
+    <canvas id="animation-canvas"></canvas>
+  </div>
+  <div id="animation-overlay" aria-hidden="true">
+    <div id="hero-text-shade"></div>
+    <div id="below-hero-shade"></div>
+  </div>
 
+  <div class="hero-stage">
     <div class="hero-inner">
       <!-- Navbar -->
       <header class="navbar">
@@ -2357,7 +2505,7 @@
           <a href="#internships" class="nav-link">Internships</a>
         </nav>
 
-        <a href="/public/Lohith_Mutyala_Resume.pdf" download="Lohith_Mutyala_Resume.pdf" class="btn-resume">
+        <a href="assets/Resume.pdf" download="Lohith_Mutyala_Resume.pdf" class="btn-resume">
           <span>Resume</span>
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M8 3v10M4 9l4 4 4-4" />
@@ -2398,7 +2546,7 @@
     </div>
   </div>
 
-  <!-- Solid Deep-Navy Below-Hero Sections -->
+  <!-- Below-Hero Sections -->
   <div class="below-hero-wrap">
     <div class="content-wrapper">
 
@@ -2543,7 +2691,9 @@
           </div>
           <div>
             <h3 class="internship-title">Handshake AI: Contract</h3>
-            <p class="internship-desc" style="color: #93c5fd; font-weight: 600;">Project: Octodren</p>
+            <p class="internship-desc" style="color: #93c5fd; font-weight: 600;">Project: Octahedron</p>
+            <p class="internship-desc">Compared multiple AI responses to determine the best response for the Telugu language.</p>
+            <p class="internship-desc">Pay - $18/ hour.</p>
           </div>
         </div>
       </div>
@@ -2692,7 +2842,7 @@
       <div class="contact-left">
         <h2 class="contact-title">Let's Work <span>Together</span></h2>
         <p class="contact-desc">Have a project in mind, or just want to say hi? Feel free to reach out!</p>
-        <a href="mailto:lohithmutyala77@gmail.com" class="btn-contact">
+        <a href="mailto:lohithmutyala77@gmail.com?subject=Portfolio%20enquiry" class="btn-contact">
           <span>Contact Me</span>
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 8h10M9 4l4 4-4 4"/>
@@ -2701,7 +2851,7 @@
       </div>
 
       <div class="contact-right">
-        <a href="mailto:lohithmutyala77@gmail.com" class="contact-item">
+        <a href="mailto:lohithmutyala77@gmail.com?subject=Portfolio%20enquiry" class="contact-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="4" width="20" height="16" rx="2"></rect>
             <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
@@ -2942,21 +3092,21 @@
     const DEFAULT_GITHUB_URL = 'https://github.com/lohithmutyala21-tech';
 
     const PROJECTS_DATA = [
-      {"name":"Diplomatic Crisis Simulator","filters":["AI/ML"],"tech":["Python","Gradio","Unsloth","HF TRL","Docker"],"desc":"Multi-agent geopolitical simulation with PPO/GRPO reinforcement-learning agents. Trust calibration improved 0.22 to 0.51 and average reward 1.92 to 2.86.","liveUrl":"https://huggingface.co/spaces/lohith-2108/deplomatic-env","githubUrl":"https://github.com/lohithmutyala21-tech/Diplomatic-Crisis-Simulator"},
-      {"name":"FinWise","filters":["AI/ML","Web"],"tech":["Python","React","Node.js","AI/ML"],"desc":"AI-powered personal finance platform with real-time spending analysis, fraud detection and predictive insights.","liveUrl":"https://secure-spends-pro.vercel.app/","githubUrl":"https://github.com/lohithmutyala21-tech/FinWise"},
-      {"name":"CreatorBridge","filters":["Web"],"tech":[],"desc":"Creator-brand marketplace where creators prove talent through assessments and brands see a 0-100 honesty score backed by evidence.","liveUrl":"https://creatorbridge2.vercel.app/","githubUrl":""},
-      {"name":"SpreadTruth","filters":["Data","Web"],"tech":[],"desc":"MCX gold-futures spread intelligence concept for the Commodity Derivatives track.","liveUrl":"https://spredtruth.vercel.app/","githubUrl":""},
-      {"name":"CrisisPilot AI","filters":["AI/ML"],"tech":["Python","Gemini API","Multi-Agent"],"desc":"Gemini-powered multi-agent incident commander that investigates outages, finds root causes and auto-generates executive incident reports.","liveUrl":"","githubUrl":""},
-      {"name":"AgniNetra","filters":["AI/ML","Data"],"tech":["NASA FIRMS","OSM","GIS","XGBoost"],"desc":"Satellite-based industrial thermal intelligence that separates industrial fires from wildfires, flares, mining and crop burning, with a GIS map overlay and explainable risk scoring.","liveUrl":"","githubUrl":""},
-      {"name":"YANTRA.ai","filters":["AI/ML","Web"],"tech":["Bolt.new","React","Tailwind CSS"],"desc":"Industrial knowledge intelligence that surfaces operational insights and preserves expert knowledge through a 'Retiring Engineer Protocol'.","liveUrl":"https://yantra-ai.bolt.host/","githubUrl":""},
-      {"name":"SchemAurora","filters":["Data"],"tech":["Next.js","Vercel","AWS Aurora PostgreSQL"],"desc":"AI-assisted database schema design and migration intelligence on AWS Aurora PostgreSQL.","liveUrl":"","githubUrl":""},
-      {"name":"FlowPilot AI","filters":["AI/ML","Web"],"tech":["Next.js","AI APIs"],"desc":"AI support chatbot and workflow command center.","liveUrl":"https://flowpilotaicommand.lovable.app","githubUrl":"https://github.com/lohithmutyala21-tech/flowpilot-ai-command"},
-      {"name":"NeuroShield Lite AI","filters":["AI/ML","Web"],"tech":[],"desc":"","liveUrl":"https://neurosheild-lite-ai.lovable.app","githubUrl":""},
-      {"name":"Dineora AI","filters":["Web"],"tech":[],"desc":"Table and dining management system, built as a live prototype.","liveUrl":"","githubUrl":""},
-      {"name":"Solar Flare Forecasting","filters":["AI/ML","Data"],"tech":[],"desc":"Solar flare forecasting using Aditya-L1 multi-band X-ray data.","liveUrl":"","githubUrl":""},
-      {"name":"AquaSense AI","filters":["AI/ML","Data"],"tech":["Python","XGBoost","Sentinel-2"],"desc":"Water contamination detection using XGBoost on Sentinel-2 satellite imagery for real-time anomaly monitoring.","liveUrl":"https://aquasenseailive.lovable.app","githubUrl":""},
-      {"name":"ProfitRoute AI","filters":["AI/ML","Web"],"tech":[],"desc":"KPI tracking and revenue prediction.","liveUrl":"https://payroute-ai.lovable.app","githubUrl":"https://github.com/lohithmutyala21-tech/profit-route-ai"},
-      {"name":"Invoice Audit","filters":["Data"],"tech":[],"desc":"","liveUrl":"","githubUrl":"https://github.com/lohithmutyala21-tech/Invoice-Audit"}
+      {"name":"Diplomatic Crisis Simulator","imageSlug":"diplomatic-crisis-simulator","filters":["AI/ML"],"tech":["Python","Gradio","Unsloth","HF TRL","Docker"],"desc":"Multi-agent geopolitical simulation with PPO/GRPO reinforcement-learning agents. Trust calibration improved 0.22 to 0.51 and average reward 1.92 to 2.86.","liveUrl":"https://huggingface.co/spaces/lohith-2108/deplomatic-env","githubUrl":"https://github.com/lohithmutyala21-tech/Diplomatic-Crisis-Simulator"},
+      {"name":"FinWise","imageSlug":"finwise","filters":["AI/ML","Web"],"tech":["Python","React","Node.js","AI/ML"],"desc":"AI-powered personal finance platform with real-time spending analysis, fraud detection and predictive insights.","liveUrl":"https://secure-spends-pro.vercel.app/","githubUrl":"https://github.com/lohithmutyala21-tech/FinWise"},
+      {"name":"CreatorBridge","imageSlug":"creatorbridge","filters":["Web"],"tech":[],"desc":"Creator-brand marketplace where creators prove talent through assessments and brands see a 0-100 honesty score backed by evidence.","liveUrl":"https://creatorbridge2.vercel.app/","githubUrl":""},
+      {"name":"SpreadTruth","imageSlug":"spreadtruth","filters":["Data","Web"],"tech":[],"desc":"MCX gold-futures spread intelligence concept for the Commodity Derivatives track.","liveUrl":"https://spredtruth.vercel.app/","githubUrl":""},
+      {"name":"CrisisPilot AI","imageSlug":"crisispilot-ai","filters":["AI/ML"],"tech":["Python","Gemini API","Multi-Agent"],"desc":"Gemini-powered multi-agent incident commander that investigates outages, finds root causes and auto-generates executive incident reports.","liveUrl":"","githubUrl":""},
+      {"name":"AgniNetra","imageSlug":"agninetra","filters":["AI/ML","Data"],"tech":["NASA FIRMS","OSM","GIS","XGBoost"],"desc":"Satellite-based industrial thermal intelligence that separates industrial fires from wildfires, flares, mining and crop burning, with a GIS map overlay and explainable risk scoring.","liveUrl":"","githubUrl":""},
+      {"name":"YANTRA.ai","imageSlug":"yantra-ai","filters":["AI/ML","Web"],"tech":["Bolt.new","React","Tailwind CSS"],"desc":"Industrial knowledge intelligence that surfaces operational insights and preserves expert knowledge through a 'Retiring Engineer Protocol'.","liveUrl":"https://yantra-ai.bolt.host/","githubUrl":""},
+      {"name":"SchemAurora","imageSlug":"schemaurora","filters":["Data"],"tech":["Next.js","Vercel","AWS Aurora PostgreSQL"],"desc":"AI-assisted database schema design and migration intelligence on AWS Aurora PostgreSQL.","liveUrl":"","githubUrl":""},
+      {"name":"FlowPilot AI","imageSlug":"flowpilot-ai","filters":["AI/ML","Web"],"tech":["Next.js","AI APIs"],"desc":"AI support chatbot and workflow command center.","liveUrl":"https://flowpilotaicommand.lovable.app","githubUrl":"https://github.com/lohithmutyala21-tech/flowpilot-ai-command"},
+      {"name":"NeuroShield Lite AI","imageSlug":"neuroshield-lite-ai","filters":["AI/ML","Web"],"tech":[],"desc":"","liveUrl":"https://neurosheild-lite-ai.lovable.app","githubUrl":""},
+      {"name":"Dineora AI","imageSlug":"dineora-ai","filters":["Web"],"tech":[],"desc":"Table and dining management system, built as a live prototype.","liveUrl":"","githubUrl":""},
+      {"name":"Solar Flare Forecasting","imageSlug":"solar-flare-forecasting","filters":["AI/ML","Data"],"tech":[],"desc":"Solar flare forecasting using Aditya-L1 multi-band X-ray data.","liveUrl":"","githubUrl":""},
+      {"name":"AquaSense AI","imageSlug":"aquasense-ai","filters":["AI/ML","Data"],"tech":["Python","XGBoost","Sentinel-2"],"desc":"Water contamination detection using XGBoost on Sentinel-2 satellite imagery for real-time anomaly monitoring.","liveUrl":"https://aquasenseailive.lovable.app","githubUrl":""},
+      {"name":"ProfitRoute AI","imageSlug":"profitroute-ai","filters":["AI/ML","Web"],"tech":[],"desc":"KPI tracking and revenue prediction.","liveUrl":"https://payroute-ai.lovable.app","githubUrl":"https://github.com/lohithmutyala21-tech/profit-route-ai"},
+      {"name":"Invoice Audit","imageSlug":"invoice-audit","filters":["Data"],"tech":[],"desc":"","liveUrl":"","githubUrl":"https://github.com/lohithmutyala21-tech/Invoice-Audit"}
     ];
 
     const ACHIEVEMENTS_DATA = [
@@ -2964,37 +3114,63 @@
         name: "Scaler School of Technology: Admission Offer",
         subtitle: "Selected in the top 3% of applicants",
         tag: "Offer Letter",
-        link: ""
+        imageSlug: "scaler-offer",
+        link: "assets/achievements/scaler-offer-letter.pdf"
       },
       {
         name: "Neoteric Summit, Switzerland",
         subtitle: "Selected to attend",
         tag: "International Selection",
-        link: ""
+        imageSlug: "neoteric-summit",
+        link: "assets/achievements/neoteric-summit.pdf"
       }
     ];
 
     const HACKATHONS_DATA = [
-      {"name":"Meta x Scaler OpenEnv Hackathon 2026","tagline":"Top 100 of 52,000+ participants | Round 2 Offline Finals","tier":"offline","project":"Diplomatic Crisis Simulator","logoDomain":"meta.com"},
-      {"name":"MumbaiHacks 2025","tagline":"Top ~500 of 20,000+ teams | Round 2 Offline Finals","tier":"offline","project":"FinWise"},
-      {"name":"HacXLerate 2026 (byteXL)","tagline":"Selected for offline round, Hyderabad","tier":"offline","project":"CreatorBridge"},
-      {"name":"Hack in Hills '26 (Galgotias, Manali)","tagline":"Top 500 of ~9,000 registrants","tier":"participated","project":"SpreadTruth"},
-      {"name":"Google Rapid Agent Hackathon","tagline":"Qualified, Jun 2026","tier":"participated","project":"CrisisPilot AI","logoDomain":"google.com"},
-      {"name":"H0: Hack the Zero Stack (Vercel v0 + AWS)","tagline":"Vercel v0 + AWS","tier":"participated","project":"SchemAurora","logoDomain":"vercel.com"},
-      {"name":"ET AI Hackathon 2.0 (Economic Times)","tagline":"Participation certificate","tier":"participated","project":"YANTRA.ai","logoDomain":"economictimes.indiatimes.com"},
-      {"name":"Smart India Hackathon 2026 (internal round)","tagline":"Team PHOENIX","tier":"participated","project":"AgniNetra"},
-      {"name":"FlowZint AI Hackathon 2026","tagline":"Top 100 of ~10,000","tier":"participated","project":"FlowPilot AI"},
-      {"name":"We Are Developers Hackathon","tagline":"","tier":"participated","project":"Dineora AI"},
-      {"name":"2ndSmartEarth 2026 (Kazakhstan)","tagline":"","tier":"participated","project":"AquaSense AI"},
-      {"name":"Global AI Hackathon Series (Qwen Cloud, Australia)","tagline":"Qwen Cloud, Australia","tier":"participated"},
-      {"name":"Locus' Paygentic Hackathon","tagline":"","tier":"participated","project":"ProfitRoute AI"},
-      {"name":"Susegad Sprint 2026","tagline":"","tier":"participated"},
-      {"name":"Agentic AI Hackathon","tagline":"","tier":"participated"},
-      {"name":"TechTriad","tagline":"","tier":"participated"},
-      {"name":"CodeFest'26","tagline":"","tier":"participated"},
-      {"name":"Bharatiya Antariksh Hackathon 2026","tagline":"Team SuryaChakshu","tier":"participated","project":"Solar Flare Forecasting"},
-      {"name":"Google Startup Buildathon India 2026","tagline":"","tier":"participated","project":"FinWise","logoDomain":"google.com"},
-      {"name":"AstralWeb Innovate (Aaruush, SRMIST)","tagline":"2025","tier":"participated"}
+      {"name":"Meta x Scaler OpenEnv Hackathon 2026","logoSlug":"meta-scaler-openenv","tagline":"Top 100 of 52,000+ participants | Round 2 Offline Finals","tier":"offline","project":"Diplomatic Crisis Simulator","logoDomain":"meta.com"},
+      {"name":"MumbaiHacks 2025","logoSlug":"mumbaihacks","tagline":"Top ~500 of 20,000+ teams | Round 2 Offline Finals","tier":"offline","project":"FinWise"},
+      {"name":"HacXLerate 2026 (byteXL)","logoSlug":"hacxlerate","tagline":"Selected for offline round, Hyderabad","tier":"offline","project":"CreatorBridge"},
+      {"name":"Hack in Hills '26 (Galgotias, Manali)","logoSlug":"hack-in-hills","tagline":"Top 500 of ~9,000 registrants","tier":"participated","project":"SpreadTruth"},
+      {"name":"Google Rapid Agent Hackathon","logoSlug":"google-rapid-agent","tagline":"Qualified, Jun 2026","tier":"participated","project":"CrisisPilot AI","logoDomain":"google.com"},
+      {"name":"H0: Hack the Zero Stack (Vercel v0 + AWS)","logoSlug":"h0-hack-the-zero-stack","tagline":"Vercel v0 + AWS","tier":"participated","project":"SchemAurora","logoDomain":"vercel.com"},
+      {"name":"ET AI Hackathon 2.0 (Economic Times)","logoSlug":"et-ai-hackathon","tagline":"Participation certificate","tier":"participated","project":"YANTRA.ai","logoDomain":"economictimes.indiatimes.com"},
+      {"name":"Smart India Hackathon 2026 (internal round)","logoSlug":"smart-india-hackathon","tagline":"Team PHOENIX","tier":"participated","project":"AgniNetra"},
+      {"name":"FlowZint AI Hackathon 2026","logoSlug":"flowzint","tagline":"Top 100 of ~10,000","tier":"participated","project":"FlowPilot AI"},
+      {"name":"We Are Developers Hackathon","logoSlug":"we-are-developers","tagline":"","tier":"participated","project":"Dineora AI"},
+      {"name":"2ndSmartEarth 2026 (Kazakhstan)","logoSlug":"2ndsmartearth","tagline":"","tier":"participated","project":"AquaSense AI"},
+      {"name":"Global AI Hackathon Series (Qwen Cloud, Australia)","logoSlug":"global-ai-hackathon","tagline":"Qwen Cloud, Australia","tier":"participated"},
+      {"name":"Locus' Paygentic Hackathon","logoSlug":"locus-paygentic","tagline":"","tier":"participated","project":"ProfitRoute AI"},
+      {"name":"Susegad Sprint 2026","logoSlug":"susegad-sprint","tagline":"","tier":"participated"},
+      {"name":"Agentic AI Hackathon","logoSlug":"agentic-ai-hackathon","tagline":"","tier":"participated"},
+      {"name":"TechTriad","logoSlug":"techtriad","tagline":"","tier":"participated"},
+      {"name":"CodeFest'26","logoSlug":"codefest-26","tagline":"","tier":"participated"},
+      {"name":"Bharatiya Antariksh Hackathon 2026","logoSlug":"bharatiya-antariksh","tagline":"Team SuryaChakshu","tier":"participated","project":"Solar Flare Forecasting"},
+      {"name":"Google Startup Buildathon India 2026","logoSlug":"google-startup-buildathon","tagline":"","tier":"participated","project":"FinWise","logoDomain":"google.com"},
+      {"name":"AstralWeb Innovate (Aaruush, SRMIST)","logoSlug":"astralweb-innovate","tagline":"2025","tier":"participated"}
+    ];
+
+    const CERT_ITEMS = [
+      {order:1,kind:"cert",issuer:"Microsoft",title:"Microsoft Certified: Azure Fundamentals (AZ-900)",date:"Mar 2026",logoDomain:"microsoft.com",credentialUrl:"https://www.credly.com/badges/6b2b0838-c340-40e3-aa15-ba653fdf692b/linked_in_profile"},
+      {order:2,kind:"cert",issuer:"Oracle",title:"Oracle Cloud Infrastructure AI Foundations (2026)",date:"Aug 2026",logoDomain:"oracle.com",credentialUrl:"https://catalog-education.oracle.com/ords/certview/sharebadge?id=196F6526D4CDA98DF5436CF251DE1B2469B9EF0AB7073E913D77FAD723692E50"},
+      {order:3,kind:"cert",issuer:"AWS",title:"AWS Educate: Introduction to Generative AI (Training Badge)",date:"Jul 2026",logoDomain:"aws.amazon.com",credentialUrl:"https://www.credly.com/badges/915bb465-7ea8-4bb4-9d5d-4c6ac6810f7d/linked_in_profile"},
+      {order:4,kind:"cert",issuer:"Microsoft",title:"Microsoft Certified: Azure AI Fundamentals (AI-900)",date:"Jun 2026",logoDomain:"microsoft.com",credentialUrl:"https://www.credly.com/badges/37b35a01-e1c0-416d-99a2-2736e5add2c7/linked_in_profile"},
+      {order:5,kind:"cert",issuer:"OpenAI",title:"Agents and Workflows",date:"Aug 2026",logoDomain:"openai.com",credentialUrl:"https://academy.openai.com/public/certificate/al5bj5gutb"},
+      {order:6,kind:"cert",issuer:"Google Gemini",title:"Gemini Certified University Student",date:"Aug 2026",logoDomain:"gemini.google.com",credentialUrl:"https://edu.google.accredible.com/da764c16-adcc-4043-8630-dbf0e6464576#acc.Iqku7aSY"},
+      {order:7,kind:"cert",issuer:"Hugging Face",title:"The LLM Course: Fundamentals of LLMs",date:"Aug 2026",logoDomain:"huggingface.co",credentialUrl:"/assets/certs/hugging-face-llm-course.png"},
+      {order:8,kind:"cert",issuer:"Hugging Face",title:"AI Agents Fundamentals",date:"Aug 2026",logoDomain:"huggingface.co",credentialUrl:""},
+      {order:9,kind:"cert",issuer:"Forage (Tata)",title:"Tata: GenAI-Powered Data Analytics Job Simulation",date:"Aug 2026",logoDomain:"theforage.com",credentialUrl:"https://www.theforage.com/completion-certificates/ifobHAoMjQs9s6bKS/gMTdCXwDdLYoXZ3wG_ifobHAoMjQs9s6bKS_6a705b5380b544d142b2ec65_1785825234611_completion_certificate.pdf"},
+      {order:10,kind:"progress",issuer:"Microsoft",title:"Microsoft Azure Data Fundamentals (DP-900)",date:"",logoDomain:"microsoft.com",credentialUrl:""},
+      {order:11,kind:"course",issuer:"Coursera",title:"Prompt Engineering for ChatGPT (Vanderbilt University)",date:"Aug 2026",logoDomain:"coursera.org",credentialUrl:"https://www.coursera.org/account/accomplishments/verify/H9J89M2NO0PI"},
+      {order:12,kind:"course",issuer:"Coursera",title:"Database Management Systems (Aditya University)",date:"Aug 2026",logoDomain:"coursera.org",credentialUrl:"https://www.coursera.org/account/accomplishments/verify/0G7AGOLC4EJ4"},
+      {order:13,kind:"course",issuer:"Coursera",title:"Agile Software Engineering (Aditya University)",date:"Aug 2026",logoDomain:"coursera.org",credentialUrl:"https://www.coursera.org/account/accomplishments/verify/JZG64XNRKELB"},
+      {order:14,kind:"course",issuer:"LinkedIn Learning",title:"Mastering Common Interview Questions",date:"",logoDomain:"linkedin.com",credentialUrl:"https://www.linkedin.com/learning/certificates/917f082dc476fe786b8dda52a0e4f084f770ffc67ffb1264fdcc28ca847b6034?u=273343364"},
+      {order:15,kind:"course",issuer:"LinkedIn Learning",title:"Interpersonal Communication",date:"2025",logoDomain:"linkedin.com",credentialUrl:"https://www.linkedin.com/learning/certificates/13d50fa544fc1250331dfe14fb5a569348a078dd54f56f5911c49d7463620ebc?u=273343364"},
+      {order:16,kind:"course",issuer:"LinkedIn Learning",title:"Communication Foundations",date:"",logoDomain:"linkedin.com",credentialUrl:"https://www.linkedin.com/learning/certificates/b3dfc1f381b7423e013067201f0ba1f275c658f5c51d3239031ecf0da90a11b5?u=273343364"},
+      {order:17,kind:"course",issuer:"LinkedIn Learning",title:"The Three Pillars of Effective Communication",date:"",logoDomain:"linkedin.com",credentialUrl:"https://www.linkedin.com/learning/certificates/93cbbc35289797a536fa625cf9a55a2e3e9d56e83f5b433fc972f968192a4bfb?u=273343364"},
+      {order:18,kind:"course",issuer:"LinkedIn Learning",title:"Essential Soft Skills for Creative Professionals",date:"",logoDomain:"linkedin.com",credentialUrl:"https://www.linkedin.com/learning/certificates/7bcd6720305dc746463a6cdb1c22acd910acd8d5bfddbb44abde987418833662?u=273343364"},
+      {order:19,kind:"course",issuer:"LinkedIn Learning",title:"Amplify Your Communication Skills with Generative AI",date:"",logoDomain:"linkedin.com",credentialUrl:"https://www.linkedin.com/learning/certificates/dc8a0931cdd221dcb983c50df6839cd2eeb8ef6f048168d661855e6a2e2f9916?u=273343364"},
+      {order:20,kind:"course",issuer:"LinkedIn Learning",title:"How to Present and Stay on Point",date:"",logoDomain:"linkedin.com",credentialUrl:"https://www.linkedin.com/learning/certificates/19d57926f17712713cd46e5cc0a98b78fefbe6481f19745bed29db8ac2ad2b72?u=273343364"},
+      {order:21,kind:"course",issuer:"LinkedIn Learning",title:"Leadership Ethics",date:"",logoDomain:"linkedin.com",credentialUrl:"https://www.linkedin.com/learning/certificates/9a4bfdcca39bac76ff95252de56e4d55f144689e388181424dda2f685dc5dfc9?u=273343364"}
     ];
 
     // ==========================================
@@ -3034,6 +3210,31 @@
       const letter = escapeHtml(getFirstLetter(name));
       const style = getLetterBadgeStyle(name);
       return `<div class="letter-badge" style="${style}" aria-hidden="true">${letter}</div>`;
+    }
+
+    function loadLocalAsset(basePath, onLoad, onError) {
+      const extensions = ['png', 'jpg', 'jpeg', 'webp', 'svg'];
+      let extensionIndex = 0;
+
+      function tryNextExtension() {
+        if (extensionIndex >= extensions.length) {
+          if (onError) onError();
+          return;
+        }
+
+        const image = new Image();
+        const assetUrl = `${basePath}.${extensions[extensionIndex++]}`;
+        image.onload = () => {
+          if (image.naturalWidth > 0 && image.naturalHeight > 0) {
+            onLoad(assetUrl, image.naturalWidth, image.naturalHeight);
+          }
+          else tryNextExtension();
+        };
+        image.onerror = tryNextExtension;
+        image.src = assetUrl;
+      }
+
+      tryNextExtension();
     }
 
     // ==========================================
@@ -3124,6 +3325,26 @@
           toggleProjectCard(card);
         }
       });
+
+      if (project.imageSlug) {
+        loadLocalAsset(`assets/projects/${project.imageSlug}`, (assetUrl, naturalWidth, naturalHeight) => {
+          card.classList.add('has-project-image');
+          const badge = card.querySelector('.letter-badge');
+          if (badge) badge.remove();
+          if (naturalHeight > naturalWidth) {
+            card.classList.add('is-portrait-image');
+            card.style.backgroundImage = 'none';
+            const image = document.createElement('img');
+            image.className = 'project-card-image';
+            image.src = assetUrl;
+            image.alt = '';
+            image.setAttribute('aria-hidden', 'true');
+            card.prepend(image);
+          } else {
+            card.style.backgroundImage = `linear-gradient(180deg, rgba(5, 6, 15, 0.35) 0%, rgba(5, 6, 15, 0.88) 100%), url("${assetUrl}")`;
+          }
+        });
+      }
 
       return card;
     }
@@ -3224,6 +3445,7 @@
 
       collapseAllProjectCards();
       closeHackOverlay(true);
+      closeCertsOverlay(true);
 
       overlay.classList.add('active');
       document.body.style.overflow = 'hidden';
@@ -3279,37 +3501,32 @@
     }
 
     function createHackLogoElement(hack) {
-      const domain = (hack.logoDomain || '').trim();
-      if (!domain) {
-        const div = document.createElement('div');
-        div.innerHTML = createLetterBadgeHtml(hack.name);
-        return div.firstElementChild;
+      const slot = document.createElement('div');
+      slot.className = 'hack-logo-slot';
+
+      const fallback = document.createElement('div');
+      fallback.innerHTML = createLetterBadgeHtml(hack.name);
+      const badge = fallback.firstElementChild;
+      badge.classList.add('hack-fallback-badge');
+      slot.appendChild(badge);
+
+      if (hack.logoSlug) {
+        loadLocalAsset(`assets/logos/${hack.logoSlug}`, (assetUrl, naturalWidth, naturalHeight) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'hack-logo-wrap';
+          if (naturalHeight > naturalWidth) wrap.classList.add('is-portrait-logo');
+
+          const img = document.createElement('img');
+          img.className = 'hack-logo-img';
+          if (naturalHeight > naturalWidth) img.classList.add('is-portrait-logo');
+          img.alt = `${hack.name} logo`;
+          img.src = assetUrl;
+          wrap.appendChild(img);
+          slot.replaceChild(wrap, slot.firstElementChild);
+        });
       }
 
-      const wrap = document.createElement('div');
-      wrap.className = 'hack-logo-wrap';
-
-      const img = document.createElement('img');
-      img.className = 'hack-logo-img';
-      img.alt = `${hack.name} logo`;
-      img.loading = 'lazy';
-      img.src = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`;
-
-      function replaceWithBadge() {
-        if (wrap.parentNode) {
-          const temp = document.createElement('div');
-          temp.innerHTML = createLetterBadgeHtml(hack.name);
-          wrap.parentNode.replaceChild(temp.firstElementChild, wrap);
-        }
-      }
-
-      img.onerror = replaceWithBadge;
-      img.onload = () => {
-        if (img.naturalWidth < 16) replaceWithBadge();
-      };
-
-      wrap.appendChild(img);
-      return wrap;
+      return slot;
     }
 
     function createHackathonCard(hack) {
@@ -3337,18 +3554,18 @@
             </div>
           </div>
 
+          <div class="hack-tier-row">
+            <span class="hack-tier-badge ${isOffline ? 'offline' : 'participated'}">
+              ${tierIcon}
+              <span>${tierLabel}</span>
+            </span>
+          </div>
+
           ${projectName ? `
-            <div class="hack-project-block" style="margin-top: 14px;">
+            <div class="hack-project-block">
               <div class="hack-project-label">Project: <span>${escapeHtml(projectName)}</span></div>
               ${projectDesc ? `<p class="hack-project-desc">${escapeHtml(projectDesc)}</p>` : ''}
             </div>` : ''}
-        </div>
-
-        <div class="hack-card-footer">
-          <span class="hack-tier-badge ${isOffline ? 'offline' : 'participated'}">
-            ${tierIcon}
-            <span>${tierLabel}</span>
-          </span>
         </div>
       `;
 
@@ -3359,12 +3576,17 @@
     }
 
     function createAchievementCard(ach) {
-      const card = document.createElement('div');
-      card.className = 'achievement-card';
-
       const link = (ach.link || '').trim();
       const subtitle = (ach.subtitle || '').trim();
       const tag = (ach.tag || '').trim();
+      const card = document.createElement(link ? 'a' : 'div');
+      card.className = `achievement-card${link ? ' achievement-card-link' : ''}`;
+      if (link) {
+        card.href = link;
+        card.target = '_blank';
+        card.rel = 'noopener noreferrer';
+        card.setAttribute('aria-label', `View PDF: ${ach.name}`);
+      }
 
       card.innerHTML = `
         <div class="achievement-card-top">
@@ -3384,13 +3606,40 @@
               <span>${escapeHtml(tag)}</span>
             </span>` : '<span></span>'}
           ${link ? `
-            <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" class="circle-arrow-btn" aria-label="View ${escapeHtml(ach.name)}">
+            <span class="achievement-pdf-label">View PDF</span>
+            <span class="circle-arrow-btn" aria-hidden="true">
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M3 8h10M9 4l4 4-4 4"/>
               </svg>
-            </a>` : ''}
+            </span>` : ''}
         </div>
       `;
+
+      if (ach.imageSlug) {
+        loadLocalAsset(`assets/achievements/${ach.imageSlug}`, (assetUrl, naturalWidth, naturalHeight) => {
+          card.classList.add('has-achievement-image');
+          if (naturalHeight > naturalWidth) {
+            card.classList.add('has-portrait-image');
+            card.style.backgroundImage = 'none';
+            const image = document.createElement('img');
+            image.className = 'achievement-card-image';
+            image.src = assetUrl;
+            image.alt = '';
+            image.setAttribute('aria-hidden', 'true');
+            card.prepend(image);
+          } else {
+            card.style.backgroundImage = `linear-gradient(180deg, rgba(5, 6, 15, 0.4) 0%, rgba(5, 6, 15, 0.88) 100%), url("${assetUrl}")`;
+          }
+          if (card.tagName === 'A') {
+            card.href = assetUrl;
+            card.setAttribute('aria-label', `View image: ${ach.name}`);
+          }
+          const viewLabel = card.querySelector('.achievement-pdf-label');
+          if (viewLabel) viewLabel.textContent = 'View';
+          const badge = card.querySelector('.letter-badge');
+          if (badge) badge.remove();
+        });
+      }
 
       return card;
     }
@@ -3584,6 +3833,7 @@
 
       collapseAllProjectCards();
       closeAllProjectsOverlay(true);
+      closeCertsOverlay(true);
 
       const hackCountEl = document.getElementById('hack-tab-count');
       const achCountEl = document.getElementById('ach-tab-count');
@@ -3617,6 +3867,239 @@
       }
     }
 
+    // ==========================================
+    // CERTIFICATIONS & COURSES
+    // ==========================================
+    const CERT_COUNT = CERT_ITEMS.filter(item => item.kind === 'cert').length;
+    const COURSE_COUNT = CERT_ITEMS.filter(item => item.kind === 'course').length;
+    let certSearchTerm = '';
+    let showAllHomeCourses = false;
+
+    function createCertLogoElement(item) {
+      const wrapper = document.createElement('span');
+      wrapper.className = 'cert-logo-wrap';
+
+      const fallback = document.createElement('span');
+      fallback.className = 'cert-letter-badge';
+      fallback.style.cssText = getLetterBadgeStyle(item.issuer);
+      fallback.textContent = getFirstLetter(item.issuer);
+      fallback.hidden = true;
+      wrapper.appendChild(fallback);
+
+      const domain = (item.logoDomain || '').trim();
+      if (!domain) {
+        fallback.hidden = false;
+        return wrapper;
+      }
+
+      const image = document.createElement('img');
+      image.className = 'cert-logo-img';
+      image.alt = '';
+      image.loading = 'lazy';
+      image.src = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`;
+      image.addEventListener('error', () => {
+        image.hidden = true;
+        fallback.hidden = false;
+      }, { once: true });
+      wrapper.appendChild(image);
+      return wrapper;
+    }
+
+    function createCertCard(item, isOverlay) {
+      const card = document.createElement('article');
+      card.className = 'cert-card';
+      const date = (item.date || '').trim();
+      const credentialUrl = (item.credentialUrl || '').trim();
+      const isProgress = item.kind === 'progress';
+
+      card.innerHTML = `
+        <div>
+          <div class="cert-card-head">
+            <div class="cert-issuer-name">${escapeHtml(item.issuer)}</div>
+          </div>
+          <h3 class="cert-title-text">${escapeHtml(item.title)}</h3>
+        </div>
+        <div class="cert-card-footer">
+          ${date ? `<span class="cert-date">${escapeHtml(date)}</span>` : ''}
+          ${isProgress ? '<span class="cert-progress-badge">In Progress</span>' : ''}
+          ${!isProgress && credentialUrl ? `
+            <a href="${escapeHtml(credentialUrl)}" target="_blank" rel="noopener noreferrer" class="cert-cred-link${isOverlay ? ' cert-overlay-credential' : ''}">
+              <span>Show credential</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 3h7v7"></path><path d="M10 14 21 3"></path><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"></path>
+              </svg>
+            </a>` : ''}
+        </div>
+      `;
+      card.querySelector('.cert-card-head').prepend(createCertLogoElement(item));
+      return card;
+    }
+
+    function createCourseCard(item) {
+      const card = document.createElement('article');
+      card.className = 'course-card';
+      const credentialUrl = (item.credentialUrl || '').trim();
+
+      card.innerHTML = `
+        <div class="course-card-head">
+          <div>
+            <p class="course-provider">${escapeHtml(item.issuer)}</p>
+            <h4 class="course-title">${escapeHtml(item.title)}</h4>
+          </div>
+        </div>
+        ${credentialUrl ? `<a href="${escapeHtml(credentialUrl)}" target="_blank" rel="noopener noreferrer" class="cert-cred-link"><span>View certificate</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 3h7v7"></path><path d="M10 14 21 3"></path><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"></path>
+          </svg>
+        </a>` : ''}
+      `;
+      card.querySelector('.course-card-head').prepend(createCertLogoElement(item));
+      return card;
+    }
+
+    function renderHomeCertifications() {
+      const grid = document.getElementById('home-certifications-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      CERT_ITEMS.filter(item => item.kind === 'cert')
+        .sort((a, b) => a.order - b.order)
+        .slice(0, 2)
+        .forEach(item => grid.appendChild(createCertCard(item, false)));
+
+      const moreCard = document.createElement('button');
+      moreCard.type = 'button';
+      moreCard.className = 'cert-card cert-more-card';
+      moreCard.setAttribute('aria-label', 'View rest of the certifications and courses');
+      moreCard.innerHTML = `
+        <svg class="cert-star-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+        <span>View Rest of the Certifications →</span>
+        <span class="cert-more-sub">+ ${Math.max(0, CERT_COUNT - 2)} more certifications and ${COURSE_COUNT} courses</span>
+      `;
+      moreCard.addEventListener('click', openCertsOverlay);
+      grid.appendChild(moreCard);
+    }
+
+    function renderHomeCourses() {
+      const grid = document.getElementById('home-courses-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      const providerOrder = { 'Coursera': 0, 'LinkedIn Learning': 1 };
+      const courses = CERT_ITEMS.filter(item => item.kind === 'course').sort((a, b) => {
+        const providerDifference = providerOrder[a.issuer] - providerOrder[b.issuer];
+        return providerDifference || a.order - b.order;
+      });
+      const visibleCourses = showAllHomeCourses ? courses : courses.slice(0, 6);
+      visibleCourses.forEach(item => grid.appendChild(createCourseCard(item)));
+
+      const remaining = courses.length - visibleCourses.length;
+      if (remaining > 0) {
+        const moreCard = document.createElement('button');
+        moreCard.type = 'button';
+        moreCard.className = 'course-more-card';
+        moreCard.textContent = `+ ${remaining} more`;
+        moreCard.setAttribute('aria-label', `Show ${remaining} more courses`);
+        moreCard.addEventListener('click', () => {
+          showAllHomeCourses = true;
+          renderHomeCourses();
+        });
+        grid.appendChild(moreCard);
+      }
+    }
+
+    function certSectionName(item) {
+      if (item.order <= 9) return 'Certifications';
+      if (item.order === 10) return 'In Progress';
+      if (item.order <= 13) return 'Courses: Coursera';
+      return 'Courses: LinkedIn Learning';
+    }
+
+    function renderCertOverlay() {
+      const content = document.getElementById('certs-overlay-content');
+      const subtitle = document.getElementById('certs-overlay-subtitle');
+      if (!content) return;
+
+      if (subtitle) subtitle.textContent = `${CERT_COUNT} certifications and ${COURSE_COUNT} courses.`;
+      content.innerHTML = '';
+      const term = certSearchTerm.toLowerCase();
+      const filtered = CERT_ITEMS.slice()
+        .sort((a, b) => a.order - b.order)
+        .filter(item => !term || item.title.toLowerCase().includes(term) || item.issuer.toLowerCase().includes(term));
+
+      if (!filtered.length) {
+        content.innerHTML = `
+          <div class="projects-empty-state">
+            <p style="font-size: 16px; font-weight: 700; color: #ffffff; margin-bottom: 6px;">No certifications or courses found</p>
+            <p>Try searching for a different keyword.</p>
+          </div>
+        `;
+        return;
+      }
+
+      let activeSection = '';
+      let grid = null;
+      filtered.forEach(item => {
+        const section = certSectionName(item);
+        if (section !== activeSection) {
+          activeSection = section;
+          const divider = document.createElement('div');
+          divider.className = 'certs-section-divider';
+          divider.innerHTML = `<span>${escapeHtml(section)}</span>`;
+          content.appendChild(divider);
+          grid = document.createElement('div');
+          grid.className = 'certs-all-grid';
+          content.appendChild(grid);
+        }
+        grid.appendChild(createCertCard(item, true));
+      });
+    }
+
+    function openCertsOverlay() {
+      const overlay = document.getElementById('certs-overlay');
+      if (!overlay) return;
+
+      collapseAllProjectCards();
+      closeAllProjectsOverlay(true);
+      closeHackOverlay(true);
+      certSearchTerm = '';
+      const input = document.getElementById('certs-search-input');
+      if (input) input.value = '';
+      overlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+
+      if (window.location.hash !== '#certifications') {
+        history.pushState({ view: 'certifications' }, '', '#certifications');
+      }
+      renderCertOverlay();
+      setTimeout(() => {
+        const searchInput = document.getElementById('certs-search-input');
+        if (searchInput) searchInput.focus();
+      }, 100);
+    }
+
+    function closeCertsOverlay(skipHistory) {
+      const overlay = document.getElementById('certs-overlay');
+      if (!overlay || !overlay.classList.contains('active')) return;
+
+      overlay.classList.remove('active');
+      document.body.style.overflow = '';
+      if (!skipHistory && window.location.hash === '#certifications') {
+        history.pushState(null, '', window.location.pathname);
+      }
+    }
+
+    function renderCertificationsAndCourses() {
+      const certStat = document.getElementById('stat-certs-val');
+      const courseSubtext = document.getElementById('stat-courses-subtext');
+      if (certStat) certStat.setAttribute('data-countup', String(CERT_COUNT));
+      if (courseSubtext) courseSubtext.textContent = `+ ${COURSE_COUNT} Courses`;
+      renderHomeCertifications();
+      renderHomeCourses();
+    }
+
     function animateStatCounters() {
       const counters = document.querySelectorAll('.stat-val[data-countup]');
       if (!counters.length) return;
@@ -3647,6 +4130,7 @@
     // INITIALIZATION & ROUTING
     // ==========================================
     function initPortfolioSystems() {
+      renderCertificationsAndCourses();
       animateStatCounters();
       renderFeaturedHomepageProjects();
       renderHomeAchievementsAndHackathons();
@@ -3673,6 +4157,20 @@
 
       const closeHackBtn = document.getElementById('close-hack-overlay-btn');
       if (closeHackBtn) closeHackBtn.addEventListener('click', () => closeHackOverlay(false));
+
+      const openCertsBtn = document.getElementById('open-certs-overlay-btn');
+      if (openCertsBtn) openCertsBtn.addEventListener('click', openCertsOverlay);
+
+      const closeCertsBtn = document.getElementById('close-certs-overlay-btn');
+      if (closeCertsBtn) closeCertsBtn.addEventListener('click', () => closeCertsOverlay(false));
+
+      const certSearchInput = document.getElementById('certs-search-input');
+      if (certSearchInput) {
+        certSearchInput.addEventListener('input', (e) => {
+          certSearchTerm = e.target.value.trim();
+          renderCertOverlay();
+        });
+      }
 
       const tabHackBtn = document.getElementById('hack-tab-hackathons');
       const tabAchBtn = document.getElementById('hack-tab-achievements');
@@ -3708,6 +4206,11 @@
             closeHackOverlay(false);
             return;
           }
+          const certsOverlay = document.getElementById('certs-overlay');
+          if (certsOverlay && certsOverlay.classList.contains('active')) {
+            closeCertsOverlay(false);
+            return;
+          }
           closeAllProjectsOverlay(false);
         }
       });
@@ -3718,9 +4221,12 @@
           openAllProjectsOverlay();
         } else if (hash === '#achievements') {
           openHackOverlay();
+        } else if (hash === '#certifications') {
+          openCertsOverlay();
         } else {
           closeAllProjectsOverlay(true);
           closeHackOverlay(true);
+          closeCertsOverlay(true);
         }
       }
 
@@ -3743,15 +4249,33 @@
       }
 
       const images = new Array(TOTAL_FRAMES);
+      const heroStage = document.querySelector(".hero-stage");
+      const heroTextShade = document.getElementById("hero-text-shade");
+      const belowHeroShade = document.getElementById("below-hero-shade");
       let lastRenderedIndex = -1;
-
-      let targetProgress = 0;
-      let currentProgress = 0;
-      const LERP_FACTOR = 0.08;
+      let drawRequest = 0;
+      let forceRender = false;
 
       let dpr = window.devicePixelRatio || 1;
       let width = canvasContainer ? canvasContainer.clientWidth : window.innerWidth;
       let height = canvasContainer ? canvasContainer.clientHeight : window.innerHeight;
+
+      function getScrollFrameIndex() {
+        const documentHeight = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+        const maxScroll = Math.max(0, documentHeight - window.innerHeight);
+        const scrollY = Math.max(0, window.scrollY || window.pageYOffset || document.documentElement.scrollTop);
+        return maxScroll > 0
+          ? Math.max(0, Math.min(TOTAL_FRAMES - 1, Math.round((scrollY / maxScroll) * (TOTAL_FRAMES - 1))))
+          : 0;
+      }
+
+      function updateOverlayPositions() {
+        if (!heroStage || !heroTextShade || !belowHeroShade) return;
+        const heroBottom = Math.max(0, Math.min(window.innerHeight, heroStage.getBoundingClientRect().bottom));
+        heroTextShade.style.height = `${heroBottom}px`;
+        belowHeroShade.style.top = `${heroBottom}px`;
+        belowHeroShade.style.height = `${window.innerHeight - heroBottom}px`;
+      }
 
       function resize() {
         dpr = window.devicePixelRatio || 1;
@@ -3766,9 +4290,8 @@
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.scale(dpr, dpr);
 
-        if (lastRenderedIndex >= 0 && images[lastRenderedIndex]?.complete) {
-          drawFrame(images[lastRenderedIndex]);
-        }
+        updateOverlayPositions();
+        scheduleFrameDraw(true);
       }
 
       function drawFrame(img) {
@@ -3783,17 +4306,16 @@
         const canvasRatio = width / height;
 
         let renderWidth, renderHeight, offsetX, offsetY;
-        const horizontalShift = width > 900 ? 0.08 : 0;
 
         if (canvasRatio > imgRatio) {
           renderWidth = width;
           renderHeight = width / imgRatio;
-          offsetX = width * horizontalShift;
+          offsetX = 0;
           offsetY = (height - renderHeight) / 2;
         } else {
           renderWidth = height * imgRatio;
           renderHeight = height;
-          offsetX = (width - renderWidth) / 2 + (width * horizontalShift);
+          offsetX = (width - renderWidth) / 2;
           offsetY = 0;
         }
 
@@ -3807,53 +4329,41 @@
         if (img && img.complete && img.naturalWidth > 0) {
           drawFrame(img);
           lastRenderedIndex = clampedIndex;
-        } else if (lastRenderedIndex >= 0 && images[lastRenderedIndex]?.complete) {
-          drawFrame(images[lastRenderedIndex]);
         }
+      }
+
+      function scheduleFrameDraw(force) {
+        if (force) forceRender = true;
+        if (drawRequest) return;
+        drawRequest = requestAnimationFrame(() => {
+          drawRequest = 0;
+          const frameIndex = getScrollFrameIndex();
+          if (forceRender || frameIndex !== lastRenderedIndex) {
+            forceRender = false;
+            renderFrameByIndex(frameIndex);
+          }
+        });
       }
 
       function updateScrollProgress() {
-        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-        const maxScroll = (document.documentElement.scrollHeight || document.body.scrollHeight) - window.innerHeight;
-        targetProgress = maxScroll > 0 ? Math.max(0, Math.min(1, scrollTop / maxScroll)) : 0;
-      }
-
-      function animationLoop() {
-        currentProgress += (targetProgress - currentProgress) * LERP_FACTOR;
-
-        if (Math.abs(targetProgress - currentProgress) < 0.0001) {
-          currentProgress = targetProgress;
-        }
-
-        const targetFrame = currentProgress * (TOTAL_FRAMES - 1);
-        renderFrameByIndex(targetFrame);
-
-        requestAnimationFrame(animationLoop);
+        updateOverlayPositions();
+        scheduleFrameDraw(false);
       }
 
       resize();
       window.addEventListener("resize", resize, { passive: true });
       window.addEventListener("scroll", updateScrollProgress, { passive: true });
 
-      const firstImg = new Image();
-      firstImg.src = getFramePath(1);
-      firstImg.onload = function () {
-        images[0] = firstImg;
-        drawFrame(firstImg);
-        lastRenderedIndex = 0;
-      };
-
-      for (let i = 1; i <= TOTAL_FRAMES; i++) {
-        const img = i === 1 ? firstImg : new Image();
-        if (i !== 1) {
-          img.src = getFramePath(i);
-        }
-        images[i - 1] = img;
+      for (let i = 0; i < TOTAL_FRAMES; i++) {
+        const img = new Image();
+        images[i] = img;
+        img.addEventListener("load", () => {
+          if (i === 0 || getScrollFrameIndex() === i) scheduleFrameDraw(true);
+        });
+        img.src = getFramePath(i + 1);
       }
 
       updateScrollProgress();
-      currentProgress = targetProgress;
-      requestAnimationFrame(animationLoop);
 
       initPortfolioSystems();
     })();
