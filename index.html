@@ -3,7 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lohith Mutyala — Portfolio</title>
+  <title>Lohith Mutyala | AI, Data &amp; Cloud Engineer</title>
+  <meta name="description" content="Portfolio of Lohith Mutyala: AI/ML and cloud engineer building AI and cloud-based solutions on AWS, Azure and Oracle Cloud. 20 hackathons, 15 projects.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lohith Mutyala | AI, Data &amp; Cloud Engineer">
+  <meta property="og:description" content="Building AI and cloud-based solutions on AWS, Azure and Oracle Cloud. 20 hackathons, 15 projects.">
+  <meta property="og:url" content="https://lohithmutyala.netlify.app/">
+  <meta property="og:image" content="https://lohithmutyala.netlify.app/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lohith Mutyala | AI, Data &amp; Cloud Engineer">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='12' fill='url(%23g)'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-family='Arial,sans-serif' font-size='44' font-weight='700' fill='white'%3EL%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -137,7 +146,10 @@
       z-index: 50;
       display: flex;
       align-items: center;
-      justify-content: flex-start;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      gap: 32px;
+      white-space: nowrap;
       padding: 12px 24px;
       margin: 0 auto 36px;
       background: rgba(10, 14, 28, 0.92);
@@ -155,6 +167,7 @@
       font-weight: 700;
       font-size: 15px;
       letter-spacing: -0.01em;
+      white-space: nowrap;
     }
 
     .brand-logo {
@@ -173,7 +186,9 @@
     nav.nav-links {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 28px;
+      flex-wrap: nowrap;
     }
 
     .nav-link {
@@ -184,6 +199,7 @@
       transition: color 0.2s ease;
       position: relative;
       padding: 4px 0;
+      white-space: nowrap;
     }
 
     .nav-link:hover {
@@ -219,6 +235,8 @@
       border-radius: 9999px;
       transition: all 0.25s ease;
       box-shadow: 0 4px 14px rgba(255, 255, 255, 0.15);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .btn-resume:hover {
@@ -230,6 +248,61 @@
     .btn-resume svg {
       width: 13px;
       height: 13px;
+    }
+
+    .nav-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      border: 1px solid var(--card-border);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text-white);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .nav-toggle svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .mobile-nav-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: min(100%, 340px);
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      padding: 16px;
+      background: #0a0e1c;
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .mobile-nav-menu:not([hidden]) {
+      display: flex;
+    }
+
+    .mobile-nav-menu nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-nav-menu .nav-link {
+      padding: 9px 4px;
+    }
+
+    .mobile-nav-menu .btn-resume {
+      align-self: flex-start;
+      margin-top: 6px;
     }
 
     /* HERO SECTION */
@@ -256,6 +329,7 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
+      white-space: nowrap;
       background: rgba(30, 41, 59, 0.8);
       border: 1px solid rgba(96, 165, 250, 0.35);
       color: #93c5fd;
@@ -270,6 +344,7 @@
     .hero-badge svg {
       width: 12px;
       height: 12px;
+      flex-shrink: 0;
       color: var(--accent-blue);
     }
 
@@ -565,29 +640,36 @@
     }
     .achievement-card.has-achievement-image {
       background-size: cover;
-      background-position: center;
-      min-height: 220px;
+      background-position: center top;
+      height: 300px;
+      padding: 0;
     }
-    .achievement-card-image {
-      display: block;
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 38%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      border-radius: 0 20px 20px 0;
-      pointer-events: none;
-    }
-    .achievement-card.has-portrait-image::before {
+    .achievement-card.has-achievement-image::before {
       content: '';
       position: absolute;
-      inset: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 55%;
       z-index: 1;
       border-radius: inherit;
-      background: linear-gradient(90deg, rgba(8, 12, 26, 0.98) 0%, rgba(8, 12, 26, 0.98) 56%, rgba(8, 12, 26, 0.88) 65%, rgba(8, 12, 26, 0) 100%);
+      background: linear-gradient(180deg, rgba(5, 6, 15, 0) 0%, rgba(5, 6, 15, 0.92) 100%);
       pointer-events: none;
+    }
+    .achievement-card-content {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .achievement-card.has-achievement-image .achievement-card-content {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 2;
+      padding: 20px 24px;
     }
     .achievement-card-link {
       color: inherit;
@@ -605,11 +687,8 @@
       align-items: flex-start;
       gap: 14px;
     }
-    .achievement-card.has-portrait-image .achievement-card-top,
-    .achievement-card.has-portrait-image .achievement-card-footer {
-      position: relative;
-      z-index: 2;
-      max-width: 62%;
+    .achievement-card.has-achievement-image .achievement-card-top {
+      display: block;
     }
     .achievement-card-title {
       font-size: 17px;
@@ -699,46 +778,6 @@
       letter-spacing: -0.02em;
       user-select: none;
     }
-    .hack-fallback-badge {
-      width: 64px;
-      height: 64px;
-      font-size: 24px;
-    }
-    .hack-logo-wrap {
-      width: 64px;
-      height: 64px;
-      border-radius: 14px;
-      background: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-      padding: 8px;
-    }
-    .hack-logo-slot {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-    }
-    .hack-logo-wrap.is-portrait-logo {
-      width: auto;
-      max-width: 60%;
-      height: 80px;
-    }
-    .hack-logo-img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border-radius: 4px;
-      display: block;
-    }
-    .hack-logo-img.is-portrait-logo {
-      width: auto;
-      max-width: 100%;
-      height: 100%;
-    }
-
     /* Flagship Hackathon Cards Grid (3 cards) & Compact Cards */
     .flagship-hacks-grid {
       display: grid;
@@ -749,11 +788,11 @@
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 20px;
-      padding: 22px;
+      min-height: 420px;
+      padding: 0;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
+      overflow: hidden;
       transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
     }
@@ -763,12 +802,55 @@
       transform: translateY(-4px);
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5), 0 0 30px rgba(59, 130, 246, 0.18);
     }
+    .hack-card-logo-zone {
+      height: 190px;
+      min-height: 190px;
+      position: relative;
+      border-radius: 19px 19px 0 0;
+      padding: 14px;
+      background-color: #ffffff;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-origin: content-box;
+    }
+    .hack-card-logo-zone.has-logo::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 32px;
+      background: linear-gradient(180deg, rgba(8, 12, 26, 0) 0%, rgba(8, 12, 26, 1) 100%);
+      pointer-events: none;
+    }
+    .hack-card-logo-zone.is-fallback {
+      display: grid;
+      place-items: center;
+      background-origin: border-box;
+      background-size: cover;
+    }
+    .hack-card-logo-zone.is-fallback::after {
+      content: attr(data-letter);
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: rgba(255, 255, 255, 0.14);
+      font-size: clamp(72px, 12vw, 112px);
+      font-weight: 800;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .hack-card-content {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 12px 18px 14px;
+    }
     .hack-card-header {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      text-align: center;
+      align-items: flex-start;
     }
     .hack-card-title-wrap {
       min-width: 0;
@@ -791,13 +873,13 @@
       background: var(--card-bg);
       border: 1px solid rgba(255, 255, 255, 0.06);
       border-radius: 12px;
-      padding: 12px 14px;
-      margin-top: 14px;
+      padding: 10px 12px;
+      margin-top: 8px;
     }
     .hack-tier-row {
       display: flex;
-      justify-content: center;
-      margin-top: 12px;
+      justify-content: flex-start;
+      margin-top: 8px;
     }
     .hack-project-label {
       font-size: 12.5px;
@@ -1116,6 +1198,38 @@
     .internship-icon svg {
       width: 24px;
       height: 24px;
+    }
+
+    .internship-icon.has-company-logo {
+      width: 64px;
+      height: 64px;
+      border: 0;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .internship-icon.has-company-logo.is-mindenious-logo {
+      background: #ffffff;
+      padding: 6px;
+    }
+
+    .internship-icon.has-company-logo.is-handshake-logo {
+      background: transparent;
+      padding: 0;
+    }
+
+    .internship-company-logo {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .is-mindenious-logo .internship-company-logo {
+      object-fit: contain;
+    }
+
+    .is-handshake-logo .internship-company-logo {
+      object-fit: cover;
     }
 
     .internship-title {
@@ -1875,7 +1989,7 @@
     /* SKILLS, CERTS, CONTACT, FOOTER */
     .skills-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 16px;
     }
 
@@ -1918,6 +2032,19 @@
       font-size: 13.5px;
       font-weight: 700;
       color: var(--text-white);
+    }
+
+    .skill-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .skill-subtitle {
+      font-size: 11px;
+      line-height: 1.35;
+      color: var(--text-muted);
     }
 
     .certifications-grid {
@@ -2393,6 +2520,19 @@
       color: var(--text-dim);
     }
 
+    .footer-copyright {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      text-align: center;
+    }
+
+    .footer-attribution {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
     .footer-brand {
       display: flex;
       align-items: center;
@@ -2420,6 +2560,16 @@
     }
 
     @media (max-width: 768px) {
+      header.navbar {
+        position: sticky;
+      }
+      nav.nav-links,
+      header.navbar > .btn-resume {
+        display: none;
+      }
+      .nav-toggle {
+        display: inline-flex;
+      }
       .hero-title {
         font-size: 42px;
       }
@@ -2436,6 +2586,13 @@
       .achievements-grid,
       .internships-grid {
         grid-template-columns: 1fr;
+      }
+      .achievement-card.has-achievement-image {
+        height: 240px;
+      }
+      .achievement-card.has-achievement-image .achievement-card-content {
+        gap: 12px;
+        padding: 16px 20px;
       }
       .flagship-hacks-grid {
         grid-template-columns: 1fr;
@@ -2468,8 +2625,18 @@
       .skills-grid, .certifications-grid, .courses-grid, .certs-all-grid {
         grid-template-columns: 1fr;
       }
+    }
+
+    @media (min-width: 769px) and (max-width: 1100px) {
+      header.navbar {
+        padding-right: 18px;
+        padding-left: 18px;
+      }
       nav.nav-links {
-        display: none;
+        gap: 18px;
+      }
+      .nav-link {
+        font-size: 12px;
       }
     }
   </style>
@@ -2505,12 +2672,34 @@
           <a href="#internships" class="nav-link">Internships</a>
         </nav>
 
+        <button type="button" class="nav-toggle" id="mobile-nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+
         <a href="assets/Resume.pdf" download="Lohith_Mutyala_Resume.pdf" class="btn-resume">
           <span>Resume</span>
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M8 3v10M4 9l4 4 4-4" />
           </svg>
         </a>
+
+        <div class="mobile-nav-menu" id="mobile-nav-menu" hidden>
+          <nav aria-label="Mobile navigation">
+            <a href="#home" class="nav-link">Home</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#hackathons" class="nav-link">Hackathons</a>
+            <a href="#achievements" class="nav-link">Achievements</a>
+            <a href="#internships" class="nav-link">Internships</a>
+          </nav>
+          <a href="assets/Resume.pdf" download="Lohith_Mutyala_Resume.pdf" class="btn-resume">
+            <span>Resume</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 3v10M4 9l4 4 4-4" />
+            </svg>
+          </a>
+        </div>
       </header>
 
       <!-- SECTION 1: Hero -->
@@ -2520,7 +2709,7 @@
             <svg viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
             </svg>
-            <span>ML Engineer</span>
+            <span>AI · Data · Cloud Engineer</span>
           </div>
 
           <h1 class="hero-title">
@@ -2669,7 +2858,7 @@
 
       <div class="internships-grid">
         <div class="internship-card">
-          <div class="internship-icon">
+          <div class="internship-icon" data-company-logo="mindenious">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
               <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
@@ -2683,7 +2872,7 @@
         </div>
 
         <div class="internship-card">
-          <div class="internship-icon">
+          <div class="internship-icon" data-company-logo="handshake">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
               <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
@@ -2693,7 +2882,6 @@
             <h3 class="internship-title">Handshake AI: Contract</h3>
             <p class="internship-desc" style="color: #93c5fd; font-weight: 600;">Project: Octahedron</p>
             <p class="internship-desc">Compared multiple AI responses to determine the best response for the Telugu language.</p>
-            <p class="internship-desc">Pay - $18/ hour.</p>
           </div>
         </div>
       </div>
@@ -2757,36 +2945,40 @@
         <div class="skill-card">
           <div class="skill-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2a4 4 0 0 1 4 4c0 1.5-.8 2.8-2 3.5V11h-4V9.5C8.8 8.8 8 7.5 8 6a4 4 0 0 1 4-4z"/>
-              <path d="M9 18h6"/>
-              <path d="M10 22h4"/>
-              <path d="M12 11v7"/>
+              <rect x="7" y="7" width="10" height="10" rx="2"/>
+              <path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>
+              <circle cx="12" cy="12" r="2"/>
             </svg>
           </div>
-          <span class="skill-name">AI Engineering</span>
+          <div class="skill-copy">
+            <span class="skill-name">AI &amp; ML Engineering</span>
+            <span class="skill-subtitle">Reinforcement learning, LLM fine-tuning, multi-agent systems</span>
+          </div>
         </div>
 
         <div class="skill-card">
           <div class="skill-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
-              <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
-              <line x1="6" y1="6" x2="6.01" y2="6"/>
-              <line x1="6" y1="18" x2="6.01" y2="18"/>
+              <path d="M20 16.2A4.5 4.5 0 0 0 18 7.5 6 6 0 0 0 6.3 9 4 4 0 0 0 6 17h13a3 3 0 0 0 1-0.8z"/>
             </svg>
           </div>
-          <span class="skill-name">Data Engineering</span>
+          <div class="skill-copy">
+            <span class="skill-name">Cloud Computing</span>
+            <span class="skill-subtitle">AWS, Azure, Oracle Cloud</span>
+          </div>
         </div>
 
         <div class="skill-card">
           <div class="skill-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 20V10"/>
-              <path d="M12 20V4"/>
-              <path d="M6 20v-6"/>
+              <path d="M3 3v18h18"/>
+              <path d="m19 9-5 5-4-4-5 5"/>
             </svg>
           </div>
-          <span class="skill-name">AI & Data Analysis</span>
+          <div class="skill-copy">
+            <span class="skill-name">Data Engineering</span>
+            <span class="skill-subtitle">SQL, Pandas, satellite data</span>
+          </div>
         </div>
 
         <div class="skill-card">
@@ -2797,17 +2989,50 @@
               <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
             </svg>
           </div>
-          <span class="skill-name">Database</span>
+          <div class="skill-copy">
+            <span class="skill-name">Databases</span>
+            <span class="skill-subtitle">SQL, AWS Aurora PostgreSQL</span>
+          </div>
         </div>
 
         <div class="skill-card">
           <div class="skill-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M2 18L10 2L15 11L7 18H2Z"/>
-              <path d="M12 18H22L17 8L14 13L16 18"/>
+              <polyline points="16 18 22 12 16 6"/>
+              <polyline points="8 6 2 12 8 18"/>
             </svg>
           </div>
-          <span class="skill-name">Azure</span>
+          <div class="skill-copy">
+            <span class="skill-name">Full-Stack Development</span>
+            <span class="skill-subtitle">React, Node.js</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div class="skill-copy">
+            <span class="skill-name">Leadership</span>
+            <span class="skill-subtitle">Team lead across 20 hackathons</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="17" rx="2"/>
+              <path d="M16 2v4M8 2v4M3 10h18"/>
+            </svg>
+          </div>
+          <div class="skill-copy">
+            <span class="skill-name">Event Organizing</span>
+            <span class="skill-subtitle">Campus campaigns and outreach</span>
+          </div>
         </div>
       </div>
 
@@ -2916,7 +3141,10 @@
         </svg>
         <span>Lohith Mutyala</span>
       </div>
-      <div>&copy; 2026 Lohith Mutyala. All rights reserved.</div>
+      <div class="footer-copyright">
+        <span>&copy; 2026 Lohith Mutyala. All rights reserved.</span>
+        <small class="footer-attribution">Hero animation generated with Google Flow.</small>
+      </div>
       <div>Built with &hearts; for innovation</div>
     </footer>
 
@@ -3115,14 +3343,14 @@
         subtitle: "Selected in the top 3% of applicants",
         tag: "Offer Letter",
         imageSlug: "scaler-offer",
-        link: "assets/achievements/scaler-offer-letter.pdf"
+        letterUrl: "assets/achievements/scaler-offer-letter.pdf"
       },
       {
         name: "Neoteric Summit, Switzerland",
         subtitle: "Selected to attend",
         tag: "International Selection",
         imageSlug: "neoteric-summit",
-        link: "assets/achievements/neoteric-summit.pdf"
+        letterUrl: "assets/achievements/neoteric-summit-letter.pdf"
       }
     ];
 
@@ -3501,32 +3729,23 @@
     }
 
     function createHackLogoElement(hack) {
-      const slot = document.createElement('div');
-      slot.className = 'hack-logo-slot';
+      const zone = document.createElement('div');
+      zone.className = 'hack-card-logo-zone is-fallback';
+      zone.dataset.letter = getFirstLetter(hack.name);
 
-      const fallback = document.createElement('div');
-      fallback.innerHTML = createLetterBadgeHtml(hack.name);
-      const badge = fallback.firstElementChild;
-      badge.classList.add('hack-fallback-badge');
-      slot.appendChild(badge);
+      const hue = hashNameToHue(hack.name);
+      zone.style.backgroundImage = `linear-gradient(135deg, hsl(${hue}, 55%, 22%), hsl(${hue + 24}, 52%, 14%))`;
 
       if (hack.logoSlug) {
-        loadLocalAsset(`assets/logos/${hack.logoSlug}`, (assetUrl, naturalWidth, naturalHeight) => {
-          const wrap = document.createElement('div');
-          wrap.className = 'hack-logo-wrap';
-          if (naturalHeight > naturalWidth) wrap.classList.add('is-portrait-logo');
-
-          const img = document.createElement('img');
-          img.className = 'hack-logo-img';
-          if (naturalHeight > naturalWidth) img.classList.add('is-portrait-logo');
-          img.alt = `${hack.name} logo`;
-          img.src = assetUrl;
-          wrap.appendChild(img);
-          slot.replaceChild(wrap, slot.firstElementChild);
+        loadLocalAsset(`assets/logos/${hack.logoSlug}`, assetUrl => {
+          zone.classList.remove('is-fallback');
+          zone.classList.add('has-logo');
+          zone.style.backgroundColor = '#ffffff';
+          zone.style.backgroundImage = `url("${assetUrl}")`;
         });
       }
 
-      return slot;
+      return zone;
     }
 
     function createHackathonCard(hack) {
@@ -3545,9 +3764,9 @@
         : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>`;
 
       card.innerHTML = `
-        <div>
+        <div class="hack-card-logo-slot"></div>
+        <div class="hack-card-content">
           <div class="hack-card-header">
-            <div class="hack-logo-slot"></div>
             <div class="hack-card-title-wrap">
               <h4 class="hack-card-name">${escapeHtml(hack.name)}</h4>
               ${tagline ? `<p class="hack-card-tagline">${escapeHtml(tagline)}</p>` : ''}
@@ -3569,71 +3788,58 @@
         </div>
       `;
 
-      const logoSlot = card.querySelector('.hack-logo-slot');
+      const logoSlot = card.querySelector('.hack-card-logo-slot');
       logoSlot.replaceWith(createHackLogoElement(hack));
 
       return card;
     }
 
     function createAchievementCard(ach) {
-      const link = (ach.link || '').trim();
+      const letterUrl = (ach.letterUrl || '').trim();
       const subtitle = (ach.subtitle || '').trim();
       const tag = (ach.tag || '').trim();
-      const card = document.createElement(link ? 'a' : 'div');
-      card.className = `achievement-card${link ? ' achievement-card-link' : ''}`;
-      if (link) {
-        card.href = link;
+      const card = document.createElement(letterUrl ? 'a' : 'div');
+      card.className = `achievement-card${letterUrl ? ' achievement-card-link' : ''}`;
+      if (letterUrl) {
+        card.href = letterUrl;
         card.target = '_blank';
         card.rel = 'noopener noreferrer';
-        card.setAttribute('aria-label', `View PDF: ${ach.name}`);
+        card.setAttribute('aria-label', `View letter: ${ach.name}`);
       }
 
       card.innerHTML = `
-        <div class="achievement-card-top">
-          ${createLetterBadgeHtml(ach.name)}
-          <div>
-            <h4 class="achievement-card-title">${escapeHtml(ach.name)}</h4>
-            ${subtitle ? `<p class="achievement-card-subtitle">${escapeHtml(subtitle)}</p>` : ''}
+        <div class="achievement-card-content">
+          <div class="achievement-card-top">
+            ${createLetterBadgeHtml(ach.name)}
+            <div>
+              <h4 class="achievement-card-title">${escapeHtml(ach.name)}</h4>
+              ${subtitle ? `<p class="achievement-card-subtitle">${escapeHtml(subtitle)}</p>` : ''}
+            </div>
           </div>
-        </div>
-        <div class="achievement-card-footer">
-          ${tag ? `
-            <span class="achievement-tag-pill">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                <polyline points="22 4 12 14.01 9 11.01"></polyline>
-              </svg>
-              <span>${escapeHtml(tag)}</span>
-            </span>` : '<span></span>'}
-          ${link ? `
-            <span class="achievement-pdf-label">View PDF</span>
-            <span class="circle-arrow-btn" aria-hidden="true">
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 8h10M9 4l4 4-4 4"/>
-              </svg>
-            </span>` : ''}
+          <div class="achievement-card-footer">
+            ${tag ? `
+              <span class="achievement-tag-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                <span>${escapeHtml(tag)}</span>
+              </span>` : '<span></span>'}
+            ${letterUrl ? `
+              <span class="achievement-pdf-label">View PDF</span>
+              <span class="circle-arrow-btn" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 8h10M9 4l4 4-4 4"/>
+                </svg>
+              </span>` : ''}
+          </div>
         </div>
       `;
 
       if (ach.imageSlug) {
-        loadLocalAsset(`assets/achievements/${ach.imageSlug}`, (assetUrl, naturalWidth, naturalHeight) => {
+        loadLocalAsset(`assets/achievements/${ach.imageSlug}`, assetUrl => {
           card.classList.add('has-achievement-image');
-          if (naturalHeight > naturalWidth) {
-            card.classList.add('has-portrait-image');
-            card.style.backgroundImage = 'none';
-            const image = document.createElement('img');
-            image.className = 'achievement-card-image';
-            image.src = assetUrl;
-            image.alt = '';
-            image.setAttribute('aria-hidden', 'true');
-            card.prepend(image);
-          } else {
-            card.style.backgroundImage = `linear-gradient(180deg, rgba(5, 6, 15, 0.4) 0%, rgba(5, 6, 15, 0.88) 100%), url("${assetUrl}")`;
-          }
-          if (card.tagName === 'A') {
-            card.href = assetUrl;
-            card.setAttribute('aria-label', `View image: ${ach.name}`);
-          }
+          card.style.backgroundImage = `url("${assetUrl}")`;
           const viewLabel = card.querySelector('.achievement-pdf-label');
           if (viewLabel) viewLabel.textContent = 'View';
           const badge = card.querySelector('.letter-badge');
@@ -4129,7 +4335,29 @@
     // ==========================================
     // INITIALIZATION & ROUTING
     // ==========================================
+    function loadInternshipLogos() {
+      const logos = {
+        mindenious: { alt: 'MINDENIOUS logo', className: 'is-mindenious-logo' },
+        handshake: { alt: 'Handshake AI logo', className: 'is-handshake-logo' }
+      };
+
+      document.querySelectorAll('.internship-icon[data-company-logo]').forEach(icon => {
+        const logo = logos[icon.dataset.companyLogo];
+        if (!logo) return;
+
+        loadLocalAsset(`assets/logos/${icon.dataset.companyLogo}`, assetUrl => {
+          const image = document.createElement('img');
+          image.className = 'internship-company-logo';
+          image.alt = logo.alt;
+          image.src = assetUrl;
+          icon.classList.add('has-company-logo', logo.className);
+          icon.replaceChildren(image);
+        });
+      });
+    }
+
     function initPortfolioSystems() {
+      loadInternshipLogos();
       renderCertificationsAndCourses();
       animateStatCounters();
       renderFeaturedHomepageProjects();
@@ -4154,6 +4382,29 @@
 
       const openHackLinkBtn = document.getElementById('open-hackathons-link-btn');
       if (openHackLinkBtn) openHackLinkBtn.addEventListener('click', openHackOverlay);
+
+      const mobileNavToggle = document.getElementById('mobile-nav-toggle');
+      const mobileNavMenu = document.getElementById('mobile-nav-menu');
+      if (mobileNavToggle && mobileNavMenu) {
+        const setMobileNavOpen = isOpen => {
+          mobileNavMenu.hidden = !isOpen;
+          mobileNavToggle.setAttribute('aria-expanded', String(isOpen));
+          mobileNavToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+        };
+
+        mobileNavToggle.addEventListener('click', () => setMobileNavOpen(mobileNavMenu.hidden));
+        mobileNavMenu.addEventListener('click', event => {
+          if (event.target.closest('a')) setMobileNavOpen(false);
+        });
+        document.addEventListener('click', event => {
+          if (!mobileNavMenu.hidden && !mobileNavMenu.contains(event.target) && !mobileNavToggle.contains(event.target)) {
+            setMobileNavOpen(false);
+          }
+        });
+        window.addEventListener('keydown', event => {
+          if (event.key === 'Escape') setMobileNavOpen(false);
+        });
+      }
 
       const closeHackBtn = document.getElementById('close-hack-overlay-btn');
       if (closeHackBtn) closeHackBtn.addEventListener('click', () => closeHackOverlay(false));
